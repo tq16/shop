@@ -7,10 +7,9 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
-  <body>
    <body class="<%= yield (:body_class) %>">
     <% if flash[:notice] %>
       <div class="notification is-success global-notification">
@@ -46,7 +45,11 @@
                 <%= link_to 'Account', edit_user_registration_path, class: "navbar-link" %>
                 <div class="navbar-dropdown is-right">
                   <%= link_to current_user.name, edit_user_registration_path, class:"navbar-item" %>
-                  <%= link_to "Log Out", destroy_user_session_path, method: :delete, class:"navbar-item" %>
+                  <%= button_to "Log Out",
+                      destroy_user_session_path,
+                      method: :delete,
+                      form: { class: "navbar-item" },
+                      class: "button is-white" %>
                 </div>
               </div>
             <% else %>

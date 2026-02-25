@@ -1,3 +1,12 @@
+GIT
+  remote: https://github.com/mimemagicrb/mimemagic.git
+  revision: 22c06826417ed67c02b94ebc9998c24da5a03c56
+  tag: v0.3.10
+  specs:
+    mimemagic (0.3.10)
+      nokogiri (~> 1)
+      rake
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -148,7 +157,6 @@ GEM
     marcel (0.3.3)
       mimemagic (~> 0.3.2)
     method_source (1.0.0)
-    mimemagic (0.3.6)
     mini_magick (4.11.0)
     mini_mime (1.0.2)
     minitest (5.14.4)
@@ -288,6 +296,7 @@ DEPENDENCIES
   guard-livereload (~> 2.5, >= 2.5.2)
   jbuilder (~> 2.7)
   listen (~> 3.3)
+  mimemagic!
   mini_magick
   puma (~> 5.0)
   rack-mini-profiler (~> 2.0)

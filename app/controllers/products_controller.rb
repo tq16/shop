@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
-  before_action :set_product, only: [ :show, :edit, :update, :destroy ]
-  
+  before_action :set_product, only: [:show, :edit, :update, :destroy]
   before_action :authenticate_user!, except: [:index, :show]
+  before_action :authorize_owner!, only: [:edit, :update, :destroy]
 
 
   # GET /products or /products.json
@@ -11,7 +11,6 @@ class ProductsController < ApplicationController
 
   # GET /products/1 or /products/1.json
   def show
-    @products = Product.find(params[:id])
   end
 
   def find_product_by_id(id)
@@ -55,14 +54,22 @@ class ProductsController < ApplicationController
     end
   end
 
- # DELETE /products/1 or /products/1.json
-def destroy
-end
+  # DELETE /products/1 or /products/1.json
+  def destroy
+    @product.destroy
+    redirect_to products_path, notice: "Product was successfully deleted."
+  end
 
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_product
       @product = Product.find(params[:id])
+    end
+
+    def authorize_owner!
+      return if @product.user == current_user
+
+      redirect_to products_path, alert: "You are not allowed to modify this product."
     end
 
     # Only allow a list of trusted parameters through.
