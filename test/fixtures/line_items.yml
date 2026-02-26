@@ -3,7 +3,7 @@
 one:
   product: one
   cart: one
-  quantity: 1
+  quantity: 2
 
 two:
   product: two

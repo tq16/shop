@@ -13,8 +13,9 @@ class ProductsController < ApplicationController
   def show
   end
 
+  # Safe lookup helper if you want to reuse it elsewhere (bonus features, etc.)
   def find_product_by_id(id)
-    connection.execute("SELECT * FROM products WHERE products.id = ? LIMIT 1", id).first
+    Product.find_by(id: id)
   end
 
   # GET /products/new
@@ -74,6 +75,6 @@ class ProductsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def product_params
-      params.require(:product).permit(:brand, :model, :description, :condition, :finish, :title, :price, :image)
+      params.require(:product).permit(:brand, :brand_other, :model, :description, :condition, :color, :color_other, :category, :category_other, :title, :price, :image)
     end
 end

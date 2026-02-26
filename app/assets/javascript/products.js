@@ -1,14 +1,12 @@
 // This app uses turbolinks
-document.addEventListener("turbolinks:load", function() {
-
+function setupProductFormUI() {
   var productImage = document.querySelector('.product-image');
 
   function handleFileSelect(evt) {
     var files = evt.target.files; // FileList object
 
     // Loop through the FileList and render image files as thumbnails.
-    for (var i = 0, f; f = files[i]; i++) {
-
+    for (var i = 0, f; (f = files[i]); i++) {
       // Only process image files.
       if (!f.type.match('image.*')) {
         continue;
@@ -21,8 +19,12 @@ document.addEventListener("turbolinks:load", function() {
         return function(e) {
           // Render thumbnail.
           var span = document.createElement('span');
-          span.innerHTML = ['<img class="product-preview-thumb" src="', e.target.result,
-            '" title="', escape(theFile.name), '"/>'
+          span.innerHTML = [
+            '<img class="product-preview-thumb" src="',
+            e.target.result,
+            '" title="',
+            escape(theFile.name),
+            '"/>'
           ].join('');
           document.getElementById('list').insertBefore(span, null);
         };
@@ -33,7 +35,11 @@ document.addEventListener("turbolinks:load", function() {
   }
 
   if (productImage) {
-    this.addEventListener('change', handleFileSelect, false);
+    productImage.addEventListener('change', handleFileSelect, false);
   }
 
-});
+  // "Other" fields are always visible now; validation happens server-side.
+}
+
+document.addEventListener("turbolinks:load", setupProductFormUI);
+document.addEventListener("DOMContentLoaded", setupProductFormUI);

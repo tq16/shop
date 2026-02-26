@@ -12,6 +12,10 @@
 
         <li class="inline-block pr3"><%= @product.model %></li>
 
+        <% if @product.category? %>
+        <li class="inline-block pr3"><%= @product.category %></li>
+        <% end %>
+
         <% if @product.condition? %>
         <li class="inline-block pr3"><%= @product.condition %></li>
         <% end %>
@@ -37,10 +41,10 @@
         </tr>
         <% end %>
 
-        <% if @product.finish %>
+        <% if @product.color %>
           <tr>
-            <td class="has-text-weight-bold">Finish:</td>
-            <td><%= @product.finish %></td>
+            <td class="has-text-weight-bold">Color:</td>
+            <td><%= @product.color %></td>
           </tr>
         <% end %>
 
@@ -48,6 +52,13 @@
           <tr>
             <td class="has-text-weight-bold">Brand:</td>
             <td><%= @product.brand %></td>
+          </tr>
+        <% end %>
+
+        <% if @product.category %>
+          <tr>
+            <td class="has-text-weight-bold">Category:</td>
+            <td><%= @product.category %></td>
           </tr>
         <% end %>
 

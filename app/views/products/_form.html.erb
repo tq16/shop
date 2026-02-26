@@ -8,28 +8,40 @@
 
           <div class="field column is-9">
             <div class="control">
-              <%= f.input :title , required: true, input_html: { class: "input"}, wrapper: false, label_html: { class:"label" } %>
+              <%= f.input :title , required: true, input_html: { class: "input", maxlength: 140 }, wrapper: false, label_html: { class:"label" } %>
             </div>
+            <% if @product.errors[:title].any? %>
+              <p class="help is-danger"><%= @product.errors[:title].first %></p>
+            <% end %>
           </div>
 
           <div class="field column">
             <div class="control">
               <%= f.input :price, required: true, input_html: { class:"input", maxlength: 7  }, wrapper: false, label_html: { class:"label" } %>
             </div>
+            <% if @product.errors[:price].any? %>
+              <p class="help is-danger"><%= @product.errors[:price].first %></p>
+            <% end %>
           </div>
 
         </div>
 
         <div class="field">
           <div class="control">
-            <%= f.input :model, required: true, input_html: { class:"input" }, wrapper: false, label_html: { class:"label" } %>
+              <%= f.input :model, required: true, input_html: { class:"input", maxlength: 140 }, wrapper: false, label_html: { class:"label" } %>
           </div>
+          <% if @product.errors[:model].any? %>
+            <p class="help is-danger"><%= @product.errors[:model].first %></p>
+          <% end %>
         </div>
 
         <div class="field">
           <div class="control">
-            <%= f.input :description, required: true, input_html: { class:"textarea" }, wrapper: false, label_html: { class:"label" } %>
+            <%= f.input :description, required: true, input_html: { class:"textarea", maxlength: 1000 }, wrapper: false, label_html: { class:"label" } %>
           </div>
+          <% if @product.errors[:description].any? %>
+            <p class="help is-danger"><%= @product.errors[:description].first %></p>
+          <% end %>
         </div>
 
         <div class="columns">
@@ -38,27 +50,47 @@
               <label class="label">Brand</label>
               <div class="control has-icons-left">
                 <span class="select">
-                  <%= f.input_field :brand, collection: Product::BRAND, prompt: "Select brand" %>
+                  <%= f.input_field :brand, collection: Product::BRAND, prompt: "Select brand", id: "product_brand" %>
                 </span>
                 <span class="icon is-small is-left">
                   <i class="fa fa-tag"></i>
                 </span>
               </div>
             </div>
+            <% if @product.errors[:brand].any? %>
+              <p class="help is-danger"><%= @product.errors[:brand].first %></p>
+            <% end %>
+            <div class="control other-field" data-other-for="product_brand">
+              <label class="label">Other Brand</label>
+              <%= f.input :brand_other, input_html: { class: "input", placeholder: "Enter brand", maxlength: 140 }, wrapper: false, label: false %>
+            </div>
+            <% if @product.errors[:brand_other].any? %>
+              <p class="help is-danger"><%= @product.errors[:brand_other].first %></p>
+            <% end %>
            </div>
 
           <div class="field column is-4">
             <div class="control">
-              <label class="label">Finish</label>
+              <label class="label">Color</label>
               <div class="control has-icons-left">
                 <span class="select">
-                  <%= f.input_field :finish, collection: Product::FINISH, prompt: "Select finish" %>
+                  <%= f.input_field :color, collection: Product::COLOR, prompt: "Select color", id: "product_color" %>
                 </span>
                 <span class="icon is-small is-left">
                   <i class="fa fa-paint-brush"></i>
                 </span>
               </div>
             </div>
+            <% if @product.errors[:color].any? %>
+              <p class="help is-danger"><%= @product.errors[:color].first %></p>
+            <% end %>
+            <div class="control other-field" data-other-for="product_color">
+              <label class="label">Other Color</label>
+              <%= f.input :color_other, input_html: { class: "input", placeholder: "Enter color", maxlength: 140 }, wrapper: false, label: false %>
+            </div>
+            <% if @product.errors[:color_other].any? %>
+              <p class="help is-danger"><%= @product.errors[:color_other].first %></p>
+            <% end %>
            </div>
 
           <div class="field column is-4">
@@ -73,8 +105,35 @@
                 </span>
               </div>
             </div>
+            <% if @product.errors[:condition].any? %>
+              <p class="help is-danger"><%= @product.errors[:condition].first %></p>
+            <% end %>
            </div>
          </div>
+
+        <div class="field">
+          <div class="control">
+            <label class="label">Category</label>
+            <div class="control has-icons-left">
+              <span class="select">
+                <%= f.input_field :category, collection: Product::CATEGORY, prompt: "Select category", id: "product_category" %>
+              </span>
+              <span class="icon is-small is-left">
+                <i class="fa fa-list"></i>
+              </span>
+            </div>
+          </div>
+          <% if @product.errors[:category].any? %>
+            <p class="help is-danger"><%= @product.errors[:category].first %></p>
+          <% end %>
+          <div class="control other-field" data-other-for="product_category">
+            <label class="label">Other Category</label>
+            <%= f.input :category_other, input_html: { class: "input", placeholder: "Enter category", maxlength: 140 }, wrapper: false, label: false %>
+          </div>
+          <% if @product.errors[:category_other].any? %>
+            <p class="help is-danger"><%= @product.errors[:category_other].first %></p>
+          <% end %>
+        </div>
 
         <div class="field">
           <div class="control">

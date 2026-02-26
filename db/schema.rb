@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_02_26_201808) do
+ActiveRecord::Schema.define(version: 2026_02_26_213204) do
 
   create_table "carts", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
@@ -32,13 +32,14 @@ ActiveRecord::Schema.define(version: 2026_02_26_201808) do
     t.string "model"
     t.text "description"
     t.string "condition"
-    t.string "finish"
+    t.string "color"
     t.string "title"
     t.decimal "price", precision: 5, scale: 2, default: "0.0"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "image"
     t.integer "user_id"
+    t.string "category"
   end
 
   create_table "users", force: :cascade do |t|

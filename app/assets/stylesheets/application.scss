@@ -42,6 +42,10 @@ $link-hover: #222;
   margin-left: 6px;
 }
 
+.other-field.is-hidden {
+  display: none;
+}
+
 .product-index-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

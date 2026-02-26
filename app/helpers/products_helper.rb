@@ -20,7 +20,7 @@ module ProductsHelper
     when "Fossil"
       "fossil.jpg"
     else
-      "computer.jpg"
+      "noAvailabeImage.png"
     end
   end
 end

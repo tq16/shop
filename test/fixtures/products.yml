@@ -1,0 +1,21 @@
+one:
+  brand: Lenovo
+  model: ThinkPad
+  description: Solid laptop.
+  condition: New
+  color: Black
+  title: Lenovo Laptop
+  price: 999.99
+  category: Computers
+  user: one
+
+two:
+  brand: Ferrari
+  model: F8
+  description: Fast car.
+  condition: Used
+  color: Red
+  title: Ferrari F8
+  price: 250000.00
+  category: Cars
+  user: two
