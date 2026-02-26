@@ -1,0 +1,41 @@
+<h1 class="title">Your Cart</h1>
+
+<% if @cart.line_items.any? %>
+  <table class="table is-fullwidth">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cart.line_items.each do |item| %>
+        <tr>
+          <td><%= item.product.title %></td>
+          <td><%= item.quantity %></td>
+          <td><%= number_to_currency(item.total_price) %></td>
+          <td>
+            <%= button_to "Remove",
+                          line_item_path(item),
+                          method: :delete,
+                          class: "button is-small" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p class="has-text-right">
+    <strong>Total:</strong> <%= number_to_currency(@cart.total_price) %>
+  </p>
+
+  <%= button_to "Empty Cart",
+                cart_path(@cart),
+                method: :delete,
+                class: "button is-danger" %>
+<% else %>
+  <p>Your cart is empty.</p>
+  <%= link_to "Back to shop", root_path, class: "button" %>
+<% end %>

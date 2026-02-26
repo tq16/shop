@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
  
   belongs_to :user
+  has_many :line_items, dependent: :destroy
 
   mount_uploader :image, ImageUploader
   serialize :image, JSON # If you use SQLite, add this line

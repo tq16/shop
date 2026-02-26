@@ -15,9 +15,7 @@
 
     <div class="product border-light">
       <div class="product-thumb">
-      <% if product.image? %>
-        <%= link_to image_tag(product.image_url(:thumb)), product %>
-      <% end %>
+      <%= link_to image_tag(product_image_or_default(product, :thumb)), product %>
       <% if product.condition? %>
         <div class="condition">
           <span class="tag is-dark"><%= product.condition %></span>
@@ -30,14 +28,14 @@
 
       <h3 class="fw7 f4 title"><%= link_to product.title, product %></h3>
 
-      <p class="has-text-gray fg pt1">Sold by: <%= product.user.name %></p>
+      <p class="has-text-gray fg pt1">Sold by: <%= product_author(product) %></p>
 
       <p class="f3 fw6 has-text-right pt2 price"><%= number_to_currency(product.price) %></p>
 
  <%# This is where you will have to add the code so that only the user will be able to edit or delete
  at the moment every one can do that, find a way to fix this %>
       
-      <% if user_signed_in? && product.user == current_user %>
+      <% if can_edit_product?(product) %>
         <%= link_to 'Edit', edit_product_path(product), class: "button is-small" %>
         <%= button_to 'Delete', product, method: :delete, data: { confirm: "Are you sure ?" }, class: "button is-small" %>
       <% end %>

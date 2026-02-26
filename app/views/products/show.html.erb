@@ -18,9 +18,7 @@
       </ul>
 
       <div class="feature-image">
-        <% if @product.image? %>
-          <%= image_tag(@product.image_url(:default)) %>
-        <% end %>
+        <%= image_tag(product_image_or_default(@product, :default)) %>
       </div>
 
       <div class="content pa4 mt3 bg-white border-radius-3">
@@ -63,7 +61,19 @@
     <div class="column is-3 is-offset-1">
       <div class="bg-white pa4 border-radius-3">
         <h4 class="title is-5 has-text-centered"><%= number_to_currency(@product.price) %></h4>
+        <div class="has-text-centered">
+          <%= button_to "Add to cart",
+                        line_items_path(product_id: @product.id),
+                        method: :post,
+                        class: "button is-warning add-to-cart" %>
+        </div>
         <p class="has-text-centered mb4">Sold by <%= @product.user.name %></p>
+        <% if can_edit_product?(@product) %>
+          <div class="has-text-centered">
+            <%= link_to 'Edit', edit_product_path(@product), class: "button is-small" %>
+            <%= button_to 'Delete', @product, method: :delete, data: { confirm: "Are you sure ?" }, class: "button is-small" %>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
